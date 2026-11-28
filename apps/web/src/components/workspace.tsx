@@ -31,6 +31,8 @@ export function Workspace({ children }: { children: ReactNode }) {
     if (session.data === null) router.replace(`/login?next=${encodeURIComponent(path)}`);
   }, [router, session.data, path]);
 
+  if (session.data === null) return null;
+
   if (session.isError && !session.data) {
     return (
       <main className="center-screen">
@@ -43,7 +45,7 @@ export function Workspace({ children }: { children: ReactNode }) {
   if (!session.data) {
     return (
       <main className="center-screen">
-        <Loading label={session.isPending ? "Opening your workspace…" : "Opening sign in…"} />
+        <Loading label="Opening your workspace…" />
       </main>
     );
   }

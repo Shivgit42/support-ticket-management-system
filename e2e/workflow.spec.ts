@@ -2,6 +2,27 @@ import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { registerRequester, submitTicket } from "./helpers";
 
+test("the homepage shows sign-in while the session check is pending", async ({ page }) => {
+  const session = Promise.withResolvers<void>();
+  await page.route("**/api/auth/me", async (route) => {
+    await session.promise;
+    await route.fulfill({ status: 401, json: { error: { code: "UNAUTHENTICATED" } } });
+  });
+
+  try {
+    const sessionRequested = page.waitForRequest("**/api/auth/me");
+    const response = await page.goto("/");
+    expect(response?.status()).toBe(200);
+    await sessionRequested;
+    await expect(page.getByRole("heading", { name: "Sign in to Relay" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeEnabled();
+    expect(new URL(page.url()).pathname).toBe("/");
+    await expect(page.getByText(/Opening your workspace|Opening sign in/)).toHaveCount(0);
+  } finally {
+    session.resolve();
+  }
+});
+
 test("requester submits and edits, admin replies and resolves, requester sees the history", async ({
   page,
   browser,
@@ -9,6 +30,8 @@ test("requester submits and edits, admin replies and resolves, requester sees th
 }, testInfo) => {
   const title = `Reporting access for new members ${randomUUID().slice(0, 8)}`;
   const requester = await registerRequester(page, "Morgan Requester");
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Your support overview" })).toBeVisible();
   await submitTicket(page, title);
   const edited = `${title} updated`;
   await page.getByRole("link", { name: "Edit ticket" }).click();

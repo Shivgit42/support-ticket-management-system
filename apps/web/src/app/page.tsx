@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { AuthPage } from "@/components/auth-page";
 
 export default function Home() {
-  redirect("/dashboard");
+  return <AuthPage mode="login" />;
 }
