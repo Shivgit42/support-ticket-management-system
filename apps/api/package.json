@@ -1,0 +1,43 @@
+{
+  "name": "@relay/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "npm run db:generate && esbuild src/index.ts src/seed.ts --bundle --platform=node --format=esm --packages=external --alias:@relay/contracts=../../packages/contracts/src/index.ts --outdir=dist",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:admin": "tsx src/seed.ts admin",
+    "db:demo": "tsx src/seed.ts demo",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.2.0",
+    "@prisma/client": "^7.2.0",
+    "@relay/contracts": "*",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.0",
+    "express": "^5.2.0",
+    "express-rate-limit": "^8.2.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.16.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.10.0",
+    "@types/supertest": "^6.0.3",
+    "esbuild": "^0.28.1",
+    "prisma": "^7.2.0",
+    "supertest": "^7.1.0",
+    "tsx": "^4.21.0",
+    "vitest": "^4.0.0"
+  }
+}
