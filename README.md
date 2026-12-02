@@ -18,6 +18,11 @@ Open [http://localhost:3000](http://localhost:3000). The migration service appli
 
 Set `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in the invoking shell or inject them through a secret manager. Use a dedicated email and a password of at least 12 characters and at most 72 UTF-8 bytes. Do not include their values in shell commands you share or in Git history.
 
+```env
+ADMIN_EMAIL=realshivam15@gmail.com
+ADMIN_PASSWORD=testingtesting34
+```
+
 ```sh
 docker compose run --rm -e ADMIN_NAME -e ADMIN_EMAIL -e ADMIN_PASSWORD api node dist/seed.js admin
 ```
