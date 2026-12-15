@@ -16,12 +16,7 @@ Open [http://localhost:3000](http://localhost:3000). The migration service appli
 
 ### Create the administrator
 
-Set `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in the invoking shell or inject them through a secret manager. Use a dedicated email and a password of at least 12 characters and at most 72 UTF-8 bytes. Do not include their values in shell commands you share or in Git history.
-
-```env
-ADMIN_EMAIL=realshivam15@gmail.com
-ADMIN_PASSWORD=testingtesting34
-```
+Set `ADMIN_NAME` and `ADMIN_EMAIL` for the account you want to create, and generate a unique `ADMIN_PASSWORD` of at least 12 characters and at most 72 UTF-8 bytes. Supply all three in the invoking shell or through a secret manager. Keep the values out of shared shell commands and Git.
 
 ```sh
 docker compose run --rm -e ADMIN_NAME -e ADMIN_EMAIL -e ADMIN_PASSWORD api node dist/seed.js admin
@@ -31,7 +26,7 @@ The command is safe to rerun for the same admin. It refuses to promote a registe
 
 ## Run natively
 
-Use Node.js 24 LTS, npm, and PostgreSQL. Create a local database and set the corresponding `DATABASE_URL` in `.env`. Supply a generated `JWT_SECRET`, use `APP_ORIGIN=http://localhost:3000`, and set `API_ORIGIN=http://127.0.0.1:4000`. When running natively, the Compose password setting is unused. Use that same localhost origin in the browser, since the API verifies the origin on writes.
+Use Node.js 24 LTS, npm, and PostgreSQL. Create a local database and set the corresponding `DATABASE_URL` in `.env`. Supply a generated `JWT_SECRET`, use `APP_ORIGIN=http://localhost:3000`, and set `API_ORIGIN=http://127.0.0.1:4000`. When running natively, the Compose password setting is unused. Before running `npm run db:admin`, set the same administrator variables in your shell or in the ignored root `.env` file. Use that same localhost origin in the browser, since the API verifies the origin on writes.
 
 ```sh
 npm ci
